@@ -18,6 +18,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 publish.py
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
