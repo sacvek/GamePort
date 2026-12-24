@@ -12,7 +12,7 @@ def releases():
     page = 1
     while True:
         url = f"https://api.github.com/repos/{REPO}/releases?per_page=100&page={page}"
-        with urlopen(Request(url, headers={"User-Agent":"GamePort-catalog"}), timeout=60) as response:
+        with urlopen(Request(url, headers={"User-Agent":"GamePort-catalog","Authorization":"Bearer "+os.environ["GH_TOKEN"]}), timeout=60) as response:
             batch = json.load(response)
         for release in batch:
             if not release["draft"] and not release["prerelease"]:
